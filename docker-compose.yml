@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 71fh212196
+      POSTGRES_DB: prismadb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+  pgadmin:
+    image: dpage/pgadmin4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: hacker@admin.com
+      PGADMIN_DEFAULT_PASSWORD: hack
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+volumes:
+  postgres-data:
